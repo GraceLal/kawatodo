@@ -1,0 +1,91 @@
+{
+  "name": "kawatodo",
+  "productName": "Kawatodo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A cute pastel pixel desktop to-do widget for macOS",
+  "author": "Grace",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:renderer": "vite",
+    "build:electron": "ELECTRON_ENTRY=main vite build && ELECTRON_ENTRY=preload vite build",
+    "build": "tsc -b && npm run build:electron && vite build && electron-builder --mac --dir",
+    "build:dmg": "tsc -b && npm run build:electron && vite build && electron-builder --mac dmg",
+    "dist": "tsc -b && npm run build:electron && vite build && electron-builder --mac --arm64",
+    "rebuild": "./rebuild.sh",
+    "setup:whisper": "node scripts/setup-whisper.mjs",
+    "preview": "vite preview",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^6.0.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "oxlint": "^1.71.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.kawatodo.widget",
+    "productName": "Kawatodo",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models",
+        "filter": [
+          "**/*.bin"
+        ]
+      },
+      {
+        "from": "build/trayTemplate.png",
+        "to": "trayTemplate.png"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSMicrophoneUsageDescription": "Kawatodo needs the mic so you can add tasks by voice"
+      },
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "asar": true
+  }
+}

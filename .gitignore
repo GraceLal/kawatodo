@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Build / packaging output
+dist/
+dist-electron/
+dist-ssr/
+release/
+*.local
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Whisper model weights (large; download via npm run setup:whisper)
+models/*.bin
+!models/.gitkeep
+
+# Local personal app data — NEVER commit (lives in ~/Library/Application Support/)
+**/kawatodo-data.json
+**/bun-bun-data.json
+*.electron-store*
+userData/
+
+# Vite / tooling caches
+.vite/
+*.tsbuildinfo

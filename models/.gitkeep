@@ -1,0 +1,2 @@
+# Whisper ggml models land here after `npm run setup:whisper`
+# (ggml-base.en.bin is gitignored — download locally)
